@@ -1,8 +1,10 @@
 from __future__ import annotations
 
 from datetime import date, datetime
+from pathlib import Path
 
 from fastapi import Depends, FastAPI, Header, HTTPException, Response
+from fastapi.responses import FileResponse
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
@@ -26,6 +28,12 @@ SessionLocal = get_session_factory(settings)
 
 scheduler = None
 app = FastAPI(title="tigrinhoBet", version="1.0.0")
+
+ALLOWED_FILE_DIRS = {
+    "config": Path(__file__).resolve().parents[1] / "config",
+    "docs": Path(__file__).resolve().parents[1] / "docs",
+    "examples": Path(__file__).resolve().parents[1] / "examples",
+}
 
 
 @app.on_event("startup")
@@ -82,6 +90,26 @@ def report_today(db: Session = Depends(get_db)) -> Response:
 def metrics(db: Session = Depends(get_db)) -> dict:
     record = db.execute(select(models.MetricsHistory).order_by(models.MetricsHistory.computed_at.desc())).scalars().first()
     return record.metrics_json if record else {"status": "no metrics"}
+
+
+@app.get("/files")
+def list_files() -> dict:
+    catalog = {}
+    for key, base in ALLOWED_FILE_DIRS.items():
+        if base.exists():
+            catalog[key] = sorted(path.name for path in base.iterdir() if path.is_file())
+    return {"files": catalog}
+
+
+@app.get("/files/{category}/{filename}")
+def get_file(category: str, filename: str) -> Response:
+    base = ALLOWED_FILE_DIRS.get(category)
+    if not base:
+        raise HTTPException(status_code=404, detail="Category not found")
+    target = (base / filename).resolve()
+    if base not in target.parents or not target.exists():
+        raise HTTPException(status_code=404, detail="File not found")
+    return FileResponse(target)
 
 
 @app.post("/admin/run-job")

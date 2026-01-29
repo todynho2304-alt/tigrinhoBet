@@ -29,6 +29,8 @@ A API estará em `http://localhost:8000`.
 - `GET /match/{fixture_id}`
 - `GET /report/today`
 - `GET /metrics`
+- `GET /files` (lista arquivos de config/docs/examples)
+- `GET /files/{category}/{filename}` (download direto)
 - `POST /admin/run-job` (header `X-Admin-Token`)
 
 ## Fluxo diário (timezone America/Sao_Paulo)
