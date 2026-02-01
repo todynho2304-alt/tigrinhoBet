@@ -1,0 +1,12 @@
+timezone: "America/Sao_Paulo"
+update_intervals:
+  fixtures: 30
+  odds: 60
+  stats: 1440
+  live: 5
+markets_enabled: ["1X2", "OU_2_5", "BTTS"]
+ou_lines: [1.5, 2.5, 3.5]
+confidence_min_default: 0.55
+max_goals_poisson: 6
+rolling_windows: [5, 10]
+realtime_refresh_seconds: 120

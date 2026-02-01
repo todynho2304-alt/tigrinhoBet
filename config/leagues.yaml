@@ -1,0 +1,16 @@
+leagues:
+  - league_name: "Brasileirão Série A"
+    country: "Brasil"
+    season_mode: "2025"
+    provider_league_id: "BRASILEIRAO"
+    enabled: true
+  - league_name: "Premier League"
+    country: "Inglaterra"
+    season_mode: "2025/2026"
+    provider_league_id: "PREMIER"
+    enabled: true
+  - league_name: "UEFA Champions League"
+    country: "Europa"
+    season_mode: "2025/2026"
+    provider_league_id: "UCL"
+    enabled: true
